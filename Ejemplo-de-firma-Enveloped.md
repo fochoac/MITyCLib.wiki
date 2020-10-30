@@ -83,7 +83,7 @@ Una firma XAdES-BES Enveloped en la que se firma todo el documento completo tend
 
 El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el tipo de firma Enveloped. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/xref-test/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/testapidocs/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -141,7 +141,7 @@ Los pasos para crear los datos a firmar son los siguientes:
   dataToSign.setDocument(docToSign);
   ```
 
-  El método *getDocument(String resource)*, que está definido en la clase [GenericXMLSignature](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html), permite parsear el documento asociado al recurso pasado como parámetro (en este caso es una constante definida en la propia clase) para obtener un objeto *org.w3c.dom.Document*.
+  El método *getDocument(String resource)*, que está definido en la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html), permite parsear el documento asociado al recurso pasado como parámetro (en este caso es una constante definida en la propia clase) para obtener un objeto *org.w3c.dom.Document*.
 
 - Por último, habría que indicar que es lo que se quiere firmar:
 
@@ -168,4 +168,4 @@ Los pasos para crear los datos a firmar son los siguientes:
 
   En este caso se usa el objeto [InternObjectToSign](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/apidocs/es/mityc/javasign/xml/refs/InternObjectToSign.html) para indicar que es el nodo con Id *titulo* el que se desea firmar. Además se indica que el padre de la firma es el propio nodo con Id *titulo*, para que sea una firma Enveloped.
 
-En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.
+En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.
