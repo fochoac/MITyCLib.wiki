@@ -81,9 +81,9 @@ Una firma XAdES-BES Enveloped en la que se firma todo el documento completo tend
 </documento>
 ```
 
-El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-BES. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20160115025608/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/signformats/XAdESBESSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20160115025608/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/signformats/XAdESBESSignature.html).
+El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-BES. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signformats/XAdESBESSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signformats/XAdESBESSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20160115025608/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -101,10 +101,10 @@ protected DataToSign createDataToSign() {
 }
 ```
 
-Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-BES es establecerlo en el objeto [DataToSign](https://web.archive.org/web/20160115025608/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html):
+Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-BES es establecerlo en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html):
 
 ```java
 dataToSign.setXadesFormat(EnumFormatoFirma.XAdES_BES);
 ```
 
-En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20160115025608/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobreescribirlo puesto que con la implementación original es suficiente.
+En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobreescribirlo puesto que con la implementación original es suficiente.

@@ -1,12 +1,12 @@
-El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una firma XML independientemente del tipo de firma y del formato que se esté aplicando. El ejemplo no es un programa ejecutable, puesto que se trata de una clase genérica que deberían extender todos los ejemplos que realicen una firma de un tipo y formato concreto. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150913073907/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/GenericXMLSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150913073907/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html).
+El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una firma XML independientemente del tipo de firma y del formato que se esté aplicando. El ejemplo no es un programa ejecutable, puesto que se trata de una clase genérica que deberían extender todos los ejemplos que realicen una firma de un tipo y formato concreto. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/GenericXMLSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html).
 
 Para realizar una firma XML se necesitan los siguientes elementos:
 
 - Certificado con el que se desea firmar (instancia de la clase *java.security.cert.X509Certificate* del API de Java).
 - Clave privada del certificado anterior (instancia de la clase *java.security.PrivateKey* del API de Java).
 - Proveedor criptográfico, (instancia de la clase *java.security.Provider* del API de Java), que se encargará de las labores criptográficas.
-- Objeto que se encarga de realizar la firma, que será una instancia de la clase [FirmaXML](https://web.archive.org/web/20150913073907/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/FirmaXML.html) de la librería MITyCLibXAdES.
-- Datos a firmar, que será un objeto de la clase [DataToSign](https://web.archive.org/web/20150913073907/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html) de la librería MITyCLibXAdES.
+- Objeto que se encarga de realizar la firma, que será una instancia de la clase [FirmaXML](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/FirmaXML.html) de la librería MITyCLibXAdES.
+- Datos a firmar, que será un objeto de la clase [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html) de la librería MITyCLibXAdES.
 
 Los tres primeros elementos (certificado, clave y proveedor) podrían ser obtenidos de diferentes formas. En el ejemplo, la forma de obtenerlo es haciendo uso de la librería *MITyCLibAPI*, para lo que habría que seguir los siguientes pasos:
 

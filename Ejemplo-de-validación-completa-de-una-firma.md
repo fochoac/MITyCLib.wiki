@@ -1,4 +1,4 @@
-El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una validación completa de una firma electrónica. Una validación completa incluye validación de políticas de firma, validación de la firma propiamente dicha y comprobación del emisor del certificado de firma, concretamente si dicho emisor está declarado como de confianza. Eventualmente, una validación completa incluye también la comprobación del estado de revocación del certificado de firma vía OCSP, pero no lo incluimos en éste ejemplo debido a que ya existe un ejemplo de consulta OCSP dentro de la librería OCSP. Dicha clase emplea recursos de la librería XAdES para comprobar que la firma es válida, recursos de la librería llamada MITyCLibTrust para comprobar si la CA emisora es confiable. El ejemplo de validación devuelve información relativa a la firma, junto al resultado de validación de política y si el certificado de firma es confiable. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/validations/CompleteValidation.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/validations/CompleteValidation.html).
+El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una validación completa de una firma electrónica. Una validación completa incluye validación de políticas de firma, validación de la firma propiamente dicha y comprobación del emisor del certificado de firma, concretamente si dicho emisor está declarado como de confianza. Eventualmente, una validación completa incluye también la comprobación del estado de revocación del certificado de firma vía OCSP, pero no lo incluimos en éste ejemplo debido a que ya existe un ejemplo de consulta OCSP dentro de la librería OCSP. Dicha clase emplea recursos de la librería XAdES para comprobar que la firma es válida, recursos de la librería llamada MITyCLibTrust para comprobar si la CA emisora es confiable. El ejemplo de validación devuelve información relativa a la firma, junto al resultado de validación de política y si el certificado de firma es confiable. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/validations/CompleteValidation.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/validations/CompleteValidation.html).
 
 Dicho ejemplo muestra el proceso de validación de cinco ficheros contenidos dentro de los recursos de test que recogen cinco situaciones distintas, una firma válida, una firma no válida, una firma válida firmada con un certificado emitido por una CA inventada, una firma que no cumple la política de ejemplo y una factura electrónica que incluye la política de firma de factura. Se trata de la validación de una firma válida y una firma alterada. El ejemplo simplemente recupera las firmas como recursos de clase:
 
@@ -18,7 +18,7 @@ DocumentBuilder db = dbf.newDocumentBuilder();
 Document doc = db.parse(fichero);
 ```
 
-Una vez se dispone del documento de firma, se configuran los validadores extra. en primer lugar, se instancia la clase encargada de validar una política inventada, que se limita a asegurar que el certificado de firma se encuentre dentro del peroiodo de validez. Puede ver la clase "MyPolicy" [aquí](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/validations/MyPolicy.html).
+Una vez se dispone del documento de firma, se configuran los validadores extra. en primer lugar, se instancia la clase encargada de validar una política inventada, que se limita a asegurar que el certificado de firma se encuentre dentro del peroiodo de validez. Puede ver la clase "MyPolicy" [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/validations/MyPolicy.java).
 
 ```java
 // Política de ejemplo
@@ -37,16 +37,16 @@ if (truster == null) {
 }
 ```
 
-La clase TrustFactory accede a una serie de recursos de clase contenidos dentro de una carpeta llamada "trust". Dentro de esta carpeta se encuentra un fichero de propiedades llamado "trust.properties" que definen las clases encargadas de realizar las distintas validaciones de las que se compone el truster. En cuanto a la constante TRUSTER_NAME, indica el nombre del truster a utilizar de los definidos en el fichero "trust.properties". Puede observar el código de ejemplo de dicha clase [aquí](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/MyPropsTruster.html). Ésta clase enlaza con un fichero de propiedades llamado mytruster.properties donde se encuentran listados todos los certificados de CA declarados como de confianza y la ruta donde se encuentran disponibles como recurso. Para más información sobre validadores de confianza se recomienda leer la documentación de la librería MITyCLibTrust.
+La clase TrustFactory accede a una serie de recursos de clase contenidos dentro de una carpeta llamada "trust". Dentro de esta carpeta se encuentra un fichero de propiedades llamado "trust.properties" que definen las clases encargadas de realizar las distintas validaciones de las que se compone el truster. En cuanto a la constante TRUSTER_NAME, indica el nombre del truster a utilizar de los definidos en el fichero "trust.properties". Puede observar el código de ejemplo de dicha clase [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/MyPropsTruster.java). Ésta clase enlaza con un fichero de propiedades llamado mytruster.properties donde se encuentran listados todos los certificados de CA declarados como de confianza y la ruta donde se encuentran disponibles como recurso. Para más información sobre validadores de confianza se recomienda leer la documentación de la librería MITyCLibTrust.
 
-Seguidamente se componen todos los validadores extra bajo una única estructura, ["ExtraValidators"](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/ExtraValidators.html). Un validador de estado de certificado vía OCSP sería el segundo parámetro del método indicado como null.
+Seguidamente se componen todos los validadores extra bajo una única estructura, ["ExtraValidators"](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/ExtraValidators.html). Un validador de estado de certificado vía OCSP sería el segundo parámetro del método indicado como null.
 
 ```java
 // Validadores extra
 ExtraValidators validator = new ExtraValidators(arrayPolicies, null, truster);
 ```
 
-Para concluir, se lanza la validación mediante una instancia de la clase [ValidarFirmaXML](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) y finalmente se muestra el resultado.
+Para concluir, se lanza la validación mediante una instancia de la clase [ValidarFirmaXML](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) y finalmente se muestra el resultado.
 
 ```java
 try {
@@ -57,7 +57,7 @@ try {
 }
 ```
 
-Como se puede ver, el método *validar* de la clase [ValidarFirmaXML](https://web.archive.org/web/20150506102307/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) recibe tres parámetros, que son los siguientes:
+Como se puede ver, el método *validar* de la clase [ValidarFirmaXML](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) recibe tres parámetros, que son los siguientes:
 
 1. Documento con la firma XAdES a validar.
 2. URI base donde se encuentran aquellos recursos relativos que aparecen en la firma (por ejemplo, los ficheros de complemento de información en una firma XADES-C). En este caso se utiliza el directorio actual donde se ejecuta el ejemplo, indicado por "./".

@@ -86,9 +86,9 @@ Una firma XAdES-EPES Enveloped en la que se firma todo el documento completo ten
 
 Si se compara esta firma con la firma XAdES-BES se puede observar que lo que aporta sobre ella es información explícita de la política a utilizar (tag etsi:SignaturePolicyIdentifier).
 
-El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-EPES. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/signformats/XAdESEPESSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/signformats/XAdESEPESSignature.html).
+El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-EPES. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signformats/XAdESEPESSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signformats/XAdESEPESSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -108,7 +108,7 @@ protected DataToSign createDataToSign() {
 }
 ```
 
-Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para realizar una firma con formato XAdES-EPES es establecer formato XAdES-BES en el objeto [DataToSign](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html) y también explicitar la política a aplicar:
+Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para realizar una firma con formato XAdES-EPES es establecer formato XAdES-BES en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html) y también explicitar la política a aplicar:
 
 ```java
 dataToSign.setXadesFormat(EnumFormatoFirma.XAdES_BES);
@@ -128,6 +128,6 @@ Como se puede ver, la clave de la política a aplicar se define como constante e
 implied=es.mityc.javasign.xml.xades.policy.PolicyImplied
 ```
 
-En el caso de que se desee usar otra política, habría que crear una clase que implemente la interfaz *IFirmaPolicy* (interfaz que forma parte de la librería MITyCLibAPI del proyecto de Componentes), definirla en el fichero de políticas y usar la clave asociada (mediante la llamada al método *setPolicyKey* del objeto [DataToSign](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html).
+En el caso de que se desee usar otra política, habría que crear una clase que implemente la interfaz *IFirmaPolicy* (interfaz que forma parte de la librería MITyCLibAPI del proyecto de Componentes), definirla en el fichero de políticas y usar la clave asociada (mediante la llamada al método *setPolicyKey* del objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html).
 
-En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20150907050317/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.
+En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.

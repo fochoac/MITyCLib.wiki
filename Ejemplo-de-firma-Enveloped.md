@@ -81,7 +81,7 @@ Una firma XAdES-BES Enveloped en la que se firma todo el documento completo tend
 </documento>
 ```
 
-El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el tipo de firma Enveloped. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/xref-test/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/testapidocs/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.html).
+El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el tipo de firma Enveloped. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signtypes/EnvelopedSignature.html).
 
 La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
@@ -151,13 +151,13 @@ Los pasos para crear los datos a firmar son los siguientes:
 
   Puesto que no se dice nada del padre del nodo de firma, se asume que el nodo de firma se insertará como último hijo del nodo raíz del documento que se está firmando. Si quisiéramos colocar el nodo de firma en un nodo determinado habría que indicarlo mediante el método *setParentSignNode(String parentNode)*, que recibe como argumento el Id del nodo en el que se desea insertar la firma.
 
-  Mediante el método *addObject* se podrían añadir tantos objetos a firmar como se deseen. El constructor [ObjectToSign](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/apidocs/es/mityc/javasign/xml/refs/ObjectToSign.html) recibe los siguientes parámetros:
+  Mediante el método *addObject* se podrían añadir tantos objetos a firmar como se deseen. El constructor [ObjectToSign](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xml/refs/ObjectToSign.html) recibe los siguientes parámetros:
 
-  - El objeto a firmar. En el ejemplo, puesto que se quiere firmar todo el documento XML, se usa el objeto [AllXMLToSign](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/apidocs/es/mityc/javasign/xml/refs/AllXMLToSign.html) para tal efecto.
+  - El objeto a firmar. En el ejemplo, puesto que se quiere firmar todo el documento XML, se usa el objeto [AllXMLToSign](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xml/refs/AllXMLToSign.html) para tal efecto.
   - Descripción del objeto a firmar. Se trata de un valor opcional para aportar información extra.
   - Objecto identificador del objeto descrito. Actualmente no se está usando. Se permite para total compatibilidad con el formato XAdES.
   - Tipo MIME del objeto descrito: En este caso, puesto que estamos firmando un documento XML se usa "text/xml".
-  - Codificación del objeto firmado. En el caso de que se estuviera firmando un documento binario que está codificado en Base64 se podría usar la constante *URI_BASE_64* de la clase [ConstantesXADES](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/apidocs/es/mityc/firmaJava/libreria/ConstantesXADES.html). En el ejemplo, puesto que se esta firmando el propio XML este parámetro recibe el valor *null*.
+  - Codificación del objeto firmado. En el caso de que se estuviera firmando un documento binario que está codificado en Base64 se podría usar la constante *URI_BASE_64* de la clase [ConstantesXADES](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/ConstantesXADES.html). En el ejemplo, puesto que se esta firmando el propio XML este parámetro recibe el valor *null*.
 
   Si quisiéramos firmar únicamente un nodo determinado e incluir en ese nodo la firma, se haría del siguiente modo:
 
@@ -166,6 +166,6 @@ Los pasos para crear los datos a firmar son los siguientes:
   dataToSign.setParentSignNode("titulo");
   ```
 
-  En este caso se usa el objeto [InternObjectToSign](https://web.archive.org/web/20150429063116/http://oficinavirtual.mityc.es/componentes/MITyCLibXADES/apidocs/es/mityc/javasign/xml/refs/InternObjectToSign.html) para indicar que es el nodo con Id *titulo* el que se desea firmar. Además se indica que el padre de la firma es el propio nodo con Id *titulo*, para que sea una firma Enveloped.
+  En este caso se usa el objeto [InternObjectToSign](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xml/refs/InternObjectToSign.html) para indicar que es el nodo con Id *titulo* el que se desea firmar. Además se indica que el padre de la firma es el propio nodo con Id *titulo*, para que sea una firma Enveloped.
 
 En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.

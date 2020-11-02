@@ -64,10 +64,10 @@ Al Centro de Tecnologías del Plan Avanza, mediante correo electrónico en la di
 
 ### Requisitos
 
-Máquina virtual Java 1.5 o superior(disponible descarga en [www.java.com](https://web.archive.org/web/20150807205355/http://www.java.com/)).
+Máquina virtual Java 1.5 o superior(disponible descarga en [www.java.com](https://www.java.com/es/)).
 
 ------
 
 ### ¿Cómo se instala?
 
-Incluyendo el Jar de la propia librería y todas sus [dependencias](https://web.archive.org/web/20150807205355/http://oficinavirtual.mityc.es/componentes/mityclibxades/dependencies.html) en el *Classpath* de la aplicación que va a usar esta librería.
+Incluyendo el Jar de la propia librería y todas sus [dependencias](Dependencias-proyecto) en el *Classpath* de la aplicación que va a usar esta librería.

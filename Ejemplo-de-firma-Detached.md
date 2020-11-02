@@ -1,4 +1,4 @@
-El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una firma XAdES Detached. Por simplificar, el formato usado será XAdES-BES en su versión 1.3.2. En este tipo de firmas, el elemento que se firma es un recurso externo que estará referenciado por una URI externa (del tipo *file:/...*).
+El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una firma XAdES Detached. Por simplificar, el formato usado será XAdES-BES en su versión 1.3.2. En este tipo de firmas, el elemento que se firma es un recurso externo que estará referenciado por una URI externa (del tipo _file:/..._).
 
 Una firma XAdES-BES Detached tiene el siguiente aspecto:
 
@@ -67,13 +67,11 @@ Una firma XAdES-BES Detached tiene el siguiente aspecto:
 </ds:Signature>
 ```
 
-
-
 En la firma anterior, el documento que realmente se está firmando se corresponde con la URL file:/C:/Temp/ExampleToSign.xml, es decir, un fichero local en la ubicación C:/Temp/ExampleToSign.xml
 
 El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el tipo de firma Detached. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signtypes/DetachedSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signtypes/DetachedSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto _createDataToSign()_ de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -129,7 +127,7 @@ Los pasos para crear los datos a firmar son los siguientes:
   dataToSign.setParentSignNode(idParentNode);
   ```
 
-  Donde *document* es un documento XML definido por la interfaz *org.w3c.dom.Document* e *idParentNode* sería el valor del Id del nodo en el que se desea insertar la firma.
+  Donde _document_ es un documento XML definido por la interfaz _org.w3c.dom.Document_ e _idParentNode_ sería el valor del Id del nodo en el que se desea insertar la firma.
 
 - Por último, habría que indicar que es lo que se quiere firmar:
 
@@ -138,14 +136,14 @@ Los pasos para crear los datos a firmar son los siguientes:
   dataToSign.addObject(new ObjectToSign(new ExternFileToSign(new File(resourceToSign.getFile()), "#"),  "Documento de ejemplo", null, "text/xml", null));
   ```
 
-  Mediante el método *addObject* se podrían añadir tantos objetos a firmar (en este caso cada objeto se correspondería con un fichero) como se deseen. El constructor [ObjectToSign](https://web.archive.org/web/20150907051657/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/javasign/xml/refs/ObjectToSign.html) recibe los siguientes parámetros:
+  Mediante el método _addObject_ se podrían añadir tantos objetos a firmar (en este caso cada objeto se correspondería con un fichero) como se deseen. El constructor [ObjectToSign](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xml/refs/ObjectToSign.html) recibe los siguientes parámetros:
 
   - El objeto a firmar. En el ejemplo, puesto que se está haciendo una firma Detached, se usa el objeto ExternFileToSign para indicar que el objeto a firmar es un fichero externo, cuyo constructor recibe dos parámetros:
-    - El primer parámetro se corresponde con el archivo a firmar. Como se puede ver, el documento a firmar aparece referenciado por la constante *RESOURCE_TO_SIGN*, que apunta a un recurso del *Classpath* que se desea firmar. A partir de ese recurso se obtendrá el objeto *java.io.File* que se va a firmar. El objeto *File* se podría obtener de cualquier otra forma (seleccionándolo interactivamente, por fichero de configuración, etc.).
+    - El primer parámetro se corresponde con el archivo a firmar. Como se puede ver, el documento a firmar aparece referenciado por la constante _RESOURCE_TO_SIGN_, que apunta a un recurso del _Classpath_ que se desea firmar. A partir de ese recurso se obtendrá el objeto _java.io.File_ que se va a firmar. El objeto _File_ se podría obtener de cualquier otra forma (seleccionándolo interactivamente, por fichero de configuración, etc.).
     - El segundo parámetro se corresponde con la URI base que se va a utilizar en el documento XML firmado.
   - Descripción del objeto a firmar. Se trata de un valor opcional para aportar información extra.
   - Objeto identificador del objeto descrito. Actualmente no se está usando. Se permite para total compatibilidad con el formato XAdES.
   - Tipo MIME del objeto descrito: En este caso, puesto que estamos firmando un documento XML se usa "text/xml".
-  - Codificación del objeto firmado. En el caso de que se estuviera firmando un documento binario que está codificado en Base64 se podría usar la constante *URI_BASE_64* de la clase [ConstantesXADES](https://web.archive.org/web/20150907051657/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/ConstantesXADES.html). En el ejemplo, puesto que se esta firmando el propio XML este parámetro recibe el valor *null*
+  - Codificación del objeto firmado. En el caso de que se estuviera firmando un documento binario que está codificado en Base64 se podría usar la constante _URI_BASE_64_ de la clase [ConstantesXADES](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/ConstantesXADES.html). En el ejemplo, puesto que se esta firmando el propio XML este parámetro recibe el valor _null_
 
-En cuanto al método *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.
+En cuanto al método _createDataToSign()_ de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) no es necesario sobrescribirlo puesto que con la implementación original es suficiente.

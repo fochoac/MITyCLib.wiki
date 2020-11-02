@@ -1,4 +1,4 @@
-El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una validación básica de una firma electrónica. Dicha clase emplea recursos de la librería XAdES para comprobar que la firma es válida, y devuelve información relativa a ella. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20160111083916/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/validations/BasicValidation.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20160111083916/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/validations/BasicValidation.html).
+El objetivo de este ejemplo es mostrar los pasos necesarios para realizar una validación básica de una firma electrónica. Dicha clase emplea recursos de la librería XAdES para comprobar que la firma es válida, y devuelve información relativa a ella. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/validations/BasicValidation.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/validations/BasicValidation.html).
 
 Dicho ejemplo muestra el proceso de validación de dos ficheros contenidos dentro de los recursos de test. Se trata de la validación de una firma válida y una firma alterada. El ejemplo simplemente recupera las firmas como recursos de clase:
 
@@ -18,7 +18,7 @@ DocumentBuilder db = dbf.newDocumentBuilder();
 Document doc = db.parse(fichero);
 ```
 
-Una vez se dispone del documento de firma, se lanza la validación mediante una instancia de la clase [ValidarFirmaXML](https://web.archive.org/web/20160111083916/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) y finalmente se muestra el resultado.
+Una vez se dispone del documento de firma, se lanza la validación mediante una instancia de la clase [ValidarFirmaXML](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) y finalmente se muestra el resultado.
 
 ```java
 try {
@@ -29,7 +29,7 @@ try {
 }
 ```
 
-Como se puede ver en la documentación de la clase [ValidarFirmaXML](https://web.archive.org/web/20160111083916/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) el método *validar* recibe tres parámetros, que son los siguientes:
+Como se puede ver en la documentación de la clase [ValidarFirmaXML](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/ValidarFirmaXML.html) el método *validar* recibe tres parámetros, que son los siguientes:
 
 1. Documento con la firma XAdES a validar.
 2. URI base donde se encuentran aquellos recursos relativos que aparecen en la firma (por ejemplo, los ficheros de complemento de información en una firma XADES-C). En este caso se utiliza el directorio actual donde se ejecuta el ejemplo, indicado por "./".

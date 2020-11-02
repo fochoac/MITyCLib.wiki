@@ -91,9 +91,9 @@ Una firma XAdES-T Enveloped en la que se firma todo el documento completo tendr�
 
 Si se compara esta firma con la firma del [ejemplo XAdES-BES](Ejemplo-de-firma-XAdES-BES) (o con el [ejemplo XAdES-EPES](Ejemplo-de-firma-XAdES-EPES), ya que son iguales a excepción de la política explícita, que no es obligatoria) se puede observar que lo que aporta sobre ella es que aparece un *Timestamp* (tag *etsi:SignatureTimeStamp* dentro de las *UnsignedSignatureProperties*) que protege la firma contra el repudio.
 
-El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-T. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20150516204041/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/signformats/XAdESTSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20150516204041/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/signformats/XAdESTSignature.html).
+El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-T. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signformats/XAdESTSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signformats/XAdESTSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20150516204041/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -112,13 +112,13 @@ protected DataToSign createDataToSign() {
 }
 ```
 
-Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-T es establecerlo en el objeto [DataToSign](https://web.archive.org/web/20150516204041/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html):
+Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-T es establecerlo en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html):
 
 ```java
 dataToSign.setXadesFormat(EnumFormatoFirma.XAdES_T);
 ```
 
-Por último, puesto que se trata de una firma que requiere de la generación de sellos de tiempo, es necesario establecer el generador de sellos de tiempo a utilizar en el objeto [DataToSign](https://web.archive.org/web/20150516204041/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html). El generador de sellos de tiempo debe ser una instancia de la interfaz *ITimeStampGenerator* de la librería *MITyCLibAPI*. En este caso, puesto que las peticiones de sellos de tiempo se realizarán mediante protocolo HTTP(s), se utiliza la clase *HTTPTimeStampGenerator* de la librería *MITyCLibTSA*:
+Por último, puesto que se trata de una firma que requiere de la generación de sellos de tiempo, es necesario establecer el generador de sellos de tiempo a utilizar en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html). El generador de sellos de tiempo debe ser una instancia de la interfaz *ITimeStampGenerator* de la librería *MITyCLibAPI*. En este caso, puesto que las peticiones de sellos de tiempo se realizarán mediante protocolo HTTP(s), se utiliza la clase *HTTPTimeStampGenerator* de la librería *MITyCLibTSA*:
 
 ```java
 dataToSign.setTimeStampGenerator(new HTTPTimeStampGenerator(URL_TSA, TSPAlgoritmos.SHA1));  

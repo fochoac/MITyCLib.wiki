@@ -158,9 +158,9 @@ Una firma XAdES-X-L Enveloped (construida sobre una firma XAdES-X tipo 1) en la 
 
 Si se compara esta firma con la firma [ejemplo XAdES-X](Ejemplo-de-firma-XAdES-X) se puede observar que lo que aporta sobre ella es que incluye tanto los certificados (tag *etsi:CertificateValues* dentro de las *UnsignedSignatureProperties*) como las respuestas OCSP o CRLs, en el caso de que el mecanismo para consultar el estado de los certificados sea el uso de CRLs (tag *etsi:RevocationValues* de  UnsignedSignatureProperties*). Gracias a estos elementos se podrá realizar la validación de la firma en el futuro incluso si las fuentes utilizadas para la verificación (servidores OCSPs o listas de revocación) ya no están disponibles.
 
-El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-X-L. El código completo del ejemplo se puede ver [aquí](https://web.archive.org/web/20160111083931/http://oficinavirtual.mityc.es/componentes/mityclibxades/xref-test/es/mityc/javasign/xades/examples/signformats/XAdESXLSignature.html). También se puede ver el Javadoc asociado al ejemplo [aquí](https://web.archive.org/web/20160111083931/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/signformats/XAdESXLSignature.html).
+El programa de ejemplo extiende el [ejemplo de firma genérica](Ejemplo-de-firma-XML-genérica) implementando aquellos métodos abstractos que lo hacen específico para el formato de firma XAdES-X-L. El código completo del ejemplo se puede ver [aquí](../blob/master/MITyCLibXADES/src/test/java/es/mityc/javasign/xades/examples/signformats/XAdESXLSignature.java). También se puede ver el Javadoc asociado al ejemplo [aquí](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/signformats/XAdESXLSignature.html).
 
-La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://web.archive.org/web/20160111083931/http://oficinavirtual.mityc.es/componentes/mityclibxades/testapidocs/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
+La implementación del método abstracto *createDataToSign()* de la clase [GenericXMLSignature](https://fochoac.github.io/MITyCLib/es/mityc/javasign/xades/examples/GenericXMLSignature.html) es la siguiente:
 
 ```java
 @Override
@@ -185,7 +185,7 @@ protected DataToSign createDataToSign() {
 }
 ```
 
-Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-X-L y el tipo de XAdES-X (1 ó 2) sobre el que se construye la firma es establecerlo en el objeto [DataToSign](https://web.archive.org/web/20160111083931/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html):
+Como se puede ver, el código es similar al mostrado en el [ejemplo de firma Enveloped](Ejemplo-de-firma-Enveloped). La clave para elegir el formato XAdES-X-L y el tipo de XAdES-X (1 ó 2) sobre el que se construye la firma es establecerlo en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html):
 
 ```java
 dataToSign.setXadesFormat(EnumFormatoFirma.XAdES_X);
@@ -213,7 +213,7 @@ Como se puede ver en el código anterior, la validación se hará contra el OCSP
 
 En el caso en que se hubiera elegido utilizar otro tipo de validación de estados, por ejemplo mediante CRLs, habría que haber establecido como gestor de estados de certificados otra implementación de la interfaz *ICertStatusRecoverer*, adaptada según las necesidades específicas.
 
-Por último, puesto que se trata de una firma que requiere de la generación de sellos de tiempo, es necesario establecer el generador de sellos de tiempo a utilizar en el objeto [DataToSign](https://web.archive.org/web/20160111083931/http://oficinavirtual.mityc.es/componentes/mityclibxades/apidocs/es/mityc/firmaJava/libreria/xades/DataToSign.html). El generador de sellos de tiempo debe ser una instancia de la interfaz *ITimeStampGenerator* de la librería *MITyCLibAPI*. En este caso, puesto que las peticiones de sellos de tiempo se realizarán mediante protocolo HTTP(s), se utiliza la clase *HTTPTimeStampGenerator* de la librería *MITyCLibTSA*:
+Por último, puesto que se trata de una firma que requiere de la generación de sellos de tiempo, es necesario establecer el generador de sellos de tiempo a utilizar en el objeto [DataToSign](https://fochoac.github.io/MITyCLib/es/mityc/firmaJava/libreria/xades/DataToSign.html). El generador de sellos de tiempo debe ser una instancia de la interfaz *ITimeStampGenerator* de la librería *MITyCLibAPI*. En este caso, puesto que las peticiones de sellos de tiempo se realizarán mediante protocolo HTTP(s), se utiliza la clase *HTTPTimeStampGenerator* de la librería *MITyCLibTSA*:
 
 ```java
 dataToSign.setTimeStampGenerator(new HTTPTimeStampGenerator(URL_TSA, TSPAlgoritmos.SHA1)); 
